@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Study Material - Academic Resource Hub{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-4">
+    <div class="card-body p-4 p-lg-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill mb-3">
+                    Faculty & CR Upload Portal
+                </span>
+
+                <h1 class="display-6 fw-bold mb-2">
+                    Upload Study Material
+                </h1>
+
+                <p class="lead mb-0">
+                    Share <strong>study questions</strong>, lecture notes,
+                    syllabi, and reference books for students in your department.
+                </p>
+            </div>
+
+            <div class="col-lg-4 text-center mt-4 mt-lg-0">
+                <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm"
+                     style="width:120px;height:120px;">
+                    <span style="font-size:48px;">⬆️</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Upload Form -->
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-header bg-white border-0 p-4 pb-0">
+        <h4 class="fw-bold mb-1">Academic Material Information</h4>
+        <p class="text-muted mb-0">
+            Fill in the course details and upload the corresponding study material file.
+        </p>
+    </div>
+
+    <div class="card-body p-4">
+        <div id="message" class="mb-3"></div>
+
+        <form id="uploadForm" enctype="multipart/form-data">
+
+            <!-- Academic Information -->
+            <div class="mb-4">
+                <h5 class="fw-bold mb-3">Academic Information</h5>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="level" class="form-label fw-semibold">
+                            Level / Year
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="level"
+                               placeholder="e.g. Level 3">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="semester" class="form-label fw-semibold">
+                            Semester
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="semester"
+                               placeholder="e.g. Semester I"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="course_code" class="form-label fw-semibold">
+                            Course Code
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="course_code"
+                               placeholder="e.g. CSE 301"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="course_title" class="form-label fw-semibold">
+                            Course Title
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="course_title"
+                               placeholder="e.g. Software Engineering"
+                               required>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Material Information -->
+            <div class="mb-4">
+                <h5 class="fw-bold mb-3">Material Information</h5>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="resource_type" class="form-label fw-semibold">
+                            Material Type
+                        </label>
+
+                        <select class="form-select" id="resource_type" required>
+                            <option value="">Select Material Type</option>
+                            <option value="Question">Study Question</option>
+                            <option value="Note">Lecture Notes</option>
+                            <option value="Syllabus">Syllabus</option>
+                            <option value="Book">Reference Book</option>
+                            <option value="Other">Other Material</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="exam_type" class="form-label fw-semibold">
+                            Exam Type
+                        </label>
+
+                        <select class="form-select" id="exam_type">
+                            <option value="">Select Exam Type</option>
+                            <option value="Midterm">Midterm</option>
+                            <option value="Final">Final</option>
+                            <option value="Quiz">Quiz</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="exam_year" class="form-label fw-semibold">
+                            Exam Year
+                        </label>
+                        <input type="number"
+                               class="form-control"
+                               id="exam_year"
+                               placeholder="e.g. 2025">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="session" class="form-label fw-semibold">
+                            Academic Session
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="session"
+                               placeholder="e.g. 2021-2022">
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- File Upload -->
+            <div class="mb-4">
+                <h5 class="fw-bold mb-3">Upload File</h5>
+
+                <div class="border border-2 border-dashed rounded-4 p-4 text-center bg-light">
+                    <div class="display-6 mb-3">📁</div>
+
+                    <h5 class="fw-semibold mb-2">
+                        Select Study Material File
+                    </h5>
+
+                    <p class="text-muted mb-3">
+                        Supported formats: PDF, DOC, DOCX, Images, and ZIP files
+                    </p>
+
+                    <input type="file"
+                           class="form-control"
+                           id="pdf"
+                           required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 py-2 rounded-3">
+                Upload Study Material
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}

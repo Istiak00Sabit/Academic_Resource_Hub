@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Search Study Materials - Academic Resource Hub{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+
+<div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-4">
+    <div class="card-body p-4 p-lg-5">
+        <div class="row align-items-center">
+
+ 
+        <div class="col-lg-8">
+            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3">
+                Advanced Academic Search
+            </span>
+
+            <h1 class="display-6 fw-bold mb-2">
+                Search Study Materials
+            </h1>
+
+            <p class="lead mb-0">
+                Find <strong>study questions</strong>, lecture notes,
+                syllabi, and reference books using academic filters such as
+                course code, semester, level, and material type.
+            </p>
+        </div>
+
+        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+            <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm"
+                 style="width:120px;height:120px;">
+                <span style="font-size:48px;">🔍</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+ 
+
+</div>
+
+<!-- Search Filters -->
+
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+
+ 
+<div class="card-header bg-white border-0 p-4 pb-0">
+    <h4 class="fw-bold mb-1">Search Filters</h4>
+    <p class="text-muted mb-0">
+        Use one or multiple filters to find the exact study material you need.
+    </p>
+</div>
+
+<div class="card-body p-4">
+
+    <form id="searchForm">
+
+        <div class="row g-3">
+
+            <div class="col-md-6 col-lg-3">
+                <label for="level" class="form-label fw-semibold">
+                    Level / Year
+                </label>
+                <input type="text"
+                       class="form-control"
+                       id="level"
+                       placeholder="e.g. Level 3">
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <label for="semester" class="form-label fw-semibold">
+                    Semester
+                </label>
+                <input type="text"
+                       class="form-control"
+                       id="semester"
+                       placeholder="e.g. Semester I">
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <label for="course_code" class="form-label fw-semibold">
+                    Course Code
+                </label>
+                <input type="text"
+                       class="form-control"
+                       id="course_code"
+                       placeholder="e.g. CSE 301">
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <label for="course_title" class="form-label fw-semibold">
+                    Course Title
+                </label>
+                <input type="text"
+                       class="form-control"
+                       id="course_title"
+                       placeholder="e.g. Software Engineering">
+            </div>
+
+        </div>
+
+        <div class="row g-3 mt-2 align-items-end">
+
+            <div class="col-md-4">
+                <label for="resource_type" class="form-label fw-semibold">
+                    Material Type
+                </label>
+
+                <select class="form-select" id="resource_type">
+                    <option value="">All Material Types</option>
+                    <option value="Question">Study Question</option>
+                    <option value="Note">Lecture Notes</option>
+                    <option value="Syllabus">Syllabus</option>
+                    <option value="Book">Reference Book</option>
+                    <option value="Other">Other Material</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label for="exam_type" class="form-label fw-semibold">
+                    Exam Type
+                </label>
+
+                <select class="form-select" id="exam_type">
+                    <option value="">All Exam Types</option>
+                    <option value="Midterm">Midterm</option>
+                    <option value="Final">Final</option>
+                    <option value="Quiz">Quiz</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 d-grid">
+                <button type="submit" class="btn btn-primary py-2 rounded-3">
+                    Search Study Materials
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+ 
+
+</div>
+
+<!-- Search Results -->
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+ 
+<div class="card-header bg-white border-0 p-4 pb-0">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+
+        <div>
+            <h4 class="fw-bold mb-1">Search Results</h4>
+            <p class="text-muted mb-0">
+                Matching study materials based on your selected filters.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">
+                Study Questions
+            </span>
+
+            <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">
+                Lecture Notes
+            </span>
+
+            <span class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill">
+                Reference Books
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card-body p-0">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Title</th>
+                    <th>Level / Semester</th>
+                    <th>Material Type</th>
+                    <th>Exam Category</th>
+                    <th>Uploaded By</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="searchResultsBody">
+
+                <tr>
+
+                    <td colspan="7" class="text-center py-5">
+
+                        <div class="d-flex flex-column align-items-center justify-content-center">
+
+                            <div class="mb-3" style="font-size:48px;">🔎</div>
+
+                            <h5 class="fw-semibold mb-1">Start Your Search</h5>
+
+                            <p class="text-muted mb-0">
+                                Use the filters above to search for study materials.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+ 
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+
+{% endblock %}

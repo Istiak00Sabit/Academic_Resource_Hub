@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Registration - Academic Resource Hub{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center align-items-center py-5">
+
+ 
+<!-- Left Information Panel -->
+<div class="col-lg-5 mb-5 mb-lg-0">
+
+    <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3">
+        Faculty Registration
+    </span>
+
+    <h1 class="display-5 fw-bold mb-3">
+        Faculty Portal Registration
+    </h1>
+
+    <p class="lead mb-4">
+        Register as a faculty member to upload
+        <strong>study materials</strong>, <strong>study questions</strong>,
+        lecture notes, syllabi, and reference books for students.
+    </p>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-start mb-3">
+                <div class="me-3 fs-3">👨‍🏫</div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Faculty Access</h6>
+                    <small class="text-muted">
+                        Manage and share academic resources with students.
+                    </small>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-3">
+                <div class="me-3 fs-3">📚</div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Upload Study Materials</h6>
+                    <small class="text-muted">
+                        Publish lecture notes, reference books, and syllabi.
+                    </small>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start">
+                <div class="me-3 fs-3">📝</div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Upload Study Questions</h6>
+                    <small class="text-muted">
+                        Share Midterm, Final, and Quiz questions for academic preparation.
+                    </small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Registration Form -->
+<div class="col-lg-6 col-md-10">
+
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+        <div class="card-header bg-secondary text-white py-4">
+            <h3 class="mb-1 fw-bold">Create Faculty Account</h3>
+            <p class="mb-0 text-white-50">
+                Fill in your faculty information
+            </p>
+        </div>
+
+        <div class="card-body p-4 p-lg-5">
+
+            <div id="message" class="mb-3"></div>
+
+            <form id="teacherRegisterForm">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label for="user_id" class="form-label fw-semibold">
+                            Teacher ID
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="user_id"
+                               placeholder="e.g. TCH-101"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="name" class="form-label fw-semibold">
+                            Full Name
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="name"
+                               placeholder="Enter your full name"
+                               required>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="email" class="form-label fw-semibold">
+                            Email Address
+                        </label>
+                        <input type="email"
+                               class="form-control"
+                               id="email"
+                               placeholder="your.email@example.com"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="department" class="form-label fw-semibold">
+                            Department
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="department"
+                               placeholder="e.g. CSE"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="designation" class="form-label fw-semibold">
+                            Designation
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="designation"
+                               placeholder="e.g. Assistant Professor"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="password" class="form-label fw-semibold">
+                            Password
+                        </label>
+                        <input type="password"
+                               class="form-control"
+                               id="password"
+                               placeholder="Create a password"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="confirm_password" class="form-label fw-semibold">
+                            Confirm Password
+                        </label>
+                        <input type="password"
+                               class="form-control"
+                               id="confirm_password"
+                               placeholder="Re-enter password"
+                               required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-secondary w-100 py-2 mt-4 rounded-3">
+                    Submit Registration
+                </button>
+
+            </form>
+
+            <div class="text-center mt-4">
+                <small class="text-muted">
+                    Already have an account?
+                </small>
+                <div class="mt-2">
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-secondary rounded-3">
+                        Login Here
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+ 
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+{% endblock %}

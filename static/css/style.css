@@ -1,0 +1,287 @@
+/* ===================================================
+Academic Resource Hub - Global Styles
+=================================================== */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --secondary: #475569;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --light: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f7fb;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ================= Navbar ================= */
+
+.navbar {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  padding: 14px 0;
+}
+
+.navbar-brand {
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+}
+
+.brand-title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  color: rgba(255, 255, 255, .8);
+  font-size: 11px;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, .9) !important;
+  font-weight: 500;
+  margin-left: 10px;
+}
+
+.nav-link:hover {
+  color: #fff !important;
+}
+
+/* ================= Layout ================= */
+
+main {
+  min-height: calc(100vh - 160px);
+}
+
+/* ================= Cards ================= */
+
+.card {
+  border: none;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .08);
+  overflow: hidden;
+}
+
+.card-header {
+  border: none;
+}
+
+.rounded-4 {
+  border-radius: 24px !important;
+}
+
+/* ================= Buttons ================= */
+
+.btn {
+  border-radius: 14px;
+  font-weight: 600;
+  padding: 10px 18px;
+  transition: all .25s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn-success {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+}
+
+.btn-outline-secondary {
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+/* ================= Forms ================= */
+
+.form-control,
+.form-select {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 15px;
+  transition: all .2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 .2rem rgba(37, 99, 235, .15);
+}
+
+.form-label {
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+/* ================= Tables ================= */
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-weight: 700;
+  border-bottom: 1px solid #dbeafe;
+  padding: 14px;
+}
+
+.table tbody td {
+  padding: 14px;
+  border-color: #eef2f7;
+}
+
+.table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* ================= Badges ================= */
+
+.badge {
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+/* ================= Footer ================= */
+
+.footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 28px 0;
+  margin-top: 48px;
+}
+
+.footer p {
+  color: #fff;
+}
+
+/* ================= Utility ================= */
+
+.shadow-lg {
+  box-shadow: 0 20px 40px rgba(15, 23, 42, .12) !important;
+}
+
+.shadow-sm {
+  box-shadow: 0 8px 18px rgba(15, 23, 42, .06) !important;
+}
+
+.bg-primary-subtle {
+  background: #dbeafe !important;
+}
+
+.bg-success-subtle {
+  background: #dcfce7 !important;
+}
+
+.bg-secondary-subtle {
+  background: #e2e8f0 !important;
+}
+
+.bg-warning-subtle {
+  background: #fef3c7 !important;
+}
+
+.text-primary {
+  color: #2563eb !important;
+}
+
+.text-success {
+  color: #16a34a !important;
+}
+
+.text-secondary {
+  color: #475569 !important;
+}
+
+.text-warning {
+  color: #d97706 !important;
+}
+
+/* ================= Hero / Banner ================= */
+
+.display-4,
+.display-5,
+.display-6 {
+  color: #0f172a;
+  letter-spacing: -.5px;
+}
+
+.lead {
+  color: #475569;
+  line-height: 1.7;
+}
+
+/* ================= File Upload Area ================= */
+
+.border-dashed {
+  border-style: dashed !important;
+}
+
+.border-dashed:hover {
+  border-color: var(--primary) !important;
+  background: #f8fbff !important;
+}
+
+/* ================= Small Tweaks ================= */
+
+.alert {
+  border-radius: 16px;
+}
+
+.table-responsive {
+  border-radius: 20px;
+}
+
+.card-body {
+  padding: 28px;
+}

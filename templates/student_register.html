@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center align-items-center py-5">
+
+ 
+<!-- Left Information Panel -->
+<div class="col-lg-5 mb-5 mb-lg-0">
+
+    <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3">
+        Student Registration
+    </span>
+
+    <h1 class="display-5 fw-bold mb-3">
+        Join Academic Resource Hub
+    </h1>
+
+    <p class="lead mb-4">
+        Register using your HSTU student information to access
+        <strong>study materials</strong>, <strong>study questions</strong>,
+        lecture notes, syllabi, and reference books.
+    </p>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-start mb-3">
+                <div class="me-3 fs-3">🎓</div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Student Access</h6>
+                    <small class="text-muted">
+                        Browse materials organized by level, semester, and course.
+                    </small>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-3">
+                <div class="me-3 fs-3">📝</div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Study Questions</h6>
+                    <small class="text-muted">
+                        Access Midterm, Final, and Quiz questions from previous semesters.
+                    </small>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start">
+                <div class="me-3 fs-3">👥</div>
+                <div>
+                    <h6 class="fw-semibold mb-1">CR Registration</h6>
+                    <small class="text-muted">
+                        If you are a Class Representative, select the CR option during registration.
+                    </small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Registration Form -->
+<div class="col-lg-6 col-md-10">
+
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+        <div class="card-header bg-primary text-white py-4">
+            <h3 class="mb-1 fw-bold">Create Student Account</h3>
+            <p class="mb-0 text-white-50">
+                Fill in your academic information
+            </p>
+        </div>
+
+        <div class="card-body p-4 p-lg-5">
+
+            <div id="message" class="mb-3"></div>
+
+            <form id="studentRegisterForm">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label for="user_id" class="form-label fw-semibold">
+                            Student ID
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="user_id"
+                               placeholder="e.g. 2102010"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="name" class="form-label fw-semibold">
+                            Full Name
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="name"
+                               placeholder="Enter your full name"
+                               required>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="email" class="form-label fw-semibold">
+                            Email Address
+                        </label>
+                        <input type="email"
+                               class="form-control"
+                               id="email"
+                               placeholder="your.email@example.com"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="department" class="form-label fw-semibold">
+                            Department
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="department"
+                               placeholder="e.g. CSE"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="batch" class="form-label fw-semibold">
+                            Batch
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="batch"
+                               placeholder="e.g. 21st Batch"
+                               required>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-check p-3 border rounded-3 bg-light">
+                            <input class="form-check-input" type="checkbox" id="is_cr">
+                            <label class="form-check-label fw-semibold" for="is_cr">
+                                Register as Class Representative (CR)
+                            </label>
+                            <div class="small text-muted mt-1">
+                                Select this option only if you are officially assigned as a CR.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="password" class="form-label fw-semibold">
+                            Password
+                        </label>
+                        <input type="password"
+                               class="form-control"
+                               id="password"
+                               placeholder="Create a password"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="confirm_password" class="form-label fw-semibold">
+                            Confirm Password
+                        </label>
+                        <input type="password"
+                               class="form-control"
+                               id="confirm_password"
+                               placeholder="Re-enter password"
+                               required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 mt-4 rounded-3">
+                    Submit Registration
+                </button>
+
+            </form>
+
+            <div class="text-center mt-4">
+                <small class="text-muted">
+                    Already have an account?
+                </small>
+                <div class="mt-2">
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-secondary rounded-3">
+                        Login Here
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+ 
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+/* ===================================================
+   Academic Resource Hub Responsive Styles
+   =================================================== */
+
+/* Large devices */
+@media (max-width: 1200px) {
+  .display-4 { font-size: 3rem; }
+  .display-5 { font-size: 2.5rem; }
+  .display-6 { font-size: 2rem; }
+}
+
+/* Medium devices */
+@media (max-width: 992px) {
+  .navbar { padding: 12px 0; }
+  .brand-title { font-size: 18px; }
+  .brand-subtitle { font-size: 10px; }
+  .display-4 { font-size: 2.6rem; }
+  .display-5 { font-size: 2.2rem; }
+  .display-6 { font-size: 1.8rem; }
+  .dashboard-title { font-size: 30px; }
+  .login-card { padding: 32px; }
+  .card { margin-bottom: 20px; }
+  .table { font-size: 14px; }
+  .table th, .table td { padding: 12px; }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  body { font-size: 15px; }
+  .display-4 { font-size: 2.2rem; text-align: center; }
+  .display-5 { font-size: 2rem; text-align: center; }
+  .display-6 { font-size: 1.7rem; text-align: center; }
+  .lead { text-align: center; font-size: 1rem; }
+  .navbar { text-align: center; }
+  .navbar-nav { padding-top: 12px; }
+  .nav-link { margin-left: 0; margin-bottom: 6px; }
+  .btn-lg { width: 100%; margin-bottom: 10px; }
+  .dashboard-title { font-size: 28px; text-align: center; }
+  .dashboard-subtitle { text-align: center; }
+  .dashboard-card, .stat-card { margin-bottom: 18px; }
+  .table { font-size: 13px; }
+  .table th, .table td { padding: 10px; white-space: nowrap; }
+  .table-responsive { border-radius: 16px; }
+  footer { text-align: center; }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .navbar-brand { font-size: 16px; }
+  .brand-title { font-size: 16px; }
+  .brand-subtitle { display: none; }
+  .display-4 { font-size: 1.9rem; }
+  .display-5 { font-size: 1.7rem; }
+  .display-6 { font-size: 1.5rem; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.3rem; }
+  h4 { font-size: 1.15rem; }
+  .lead { font-size: .95rem; }
+  .login-card { padding: 24px; border-radius: 18px; }
+  .card { margin-bottom: 16px; border-radius: 18px; }
+  .card-body { padding: 20px; }
+  .table { font-size: 12px; }
+  .table th, .table td { padding: 8px; }
+  .form-control, .form-select { min-height: 46px; font-size: 14px; }
+  .btn { font-size: 14px; padding: 10px 16px; }
+  .icon-circle { width: 60px; height: 60px; border-radius: 16px; }
+  .dashboard-title { font-size: 24px; }
+}
+
+/* Extra small devices */
+@media (max-width: 400px) {
+  .display-4 { font-size: 1.7rem; }
+  .display-5 { font-size: 1.5rem; }
+  .display-6 { font-size: 1.35rem; }
+  .brand-title { font-size: 15px; }
+  .login-card { padding: 18px; }
+  .table { font-size: 11px; }
+  .table th, .table td { padding: 6px; }
+  .btn { font-size: 13px; padding: 9px 14px; }
+}

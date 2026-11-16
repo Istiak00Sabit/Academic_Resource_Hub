@@ -1,0 +1,199 @@
+/* ===================================================
+Academic Resource Hub
+Dashboard Styles
+=================================================== */
+
+/* Page Titles */
+
+.dashboard-title{
+font-size:34px;
+font-weight:800;
+color:#0f172a;
+letter-spacing:-0.4px;
+}
+
+.dashboard-subtitle{
+color:#64748b;
+font-size:15px;
+line-height:1.6;
+}
+
+/* Dashboard Cards */
+
+.dashboard-card{
+border-radius:22px;
+border:1px solid #e2e8f0;
+background:#ffffff;
+box-shadow:0 12px 30px rgba(15,23,42,.08);
+transition:all .3s ease;
+overflow:hidden;
+}
+
+.dashboard-card:hover{
+transform:translateY(-6px);
+box-shadow:0 20px 40px rgba(15,23,42,.12);
+}
+
+.dashboard-card .card-body{
+padding:28px;
+}
+
+.dashboard-card i{
+font-size:52px;
+color:#2563eb;
+}
+
+/* Dashboard Banner */
+
+.dashboard-banner{
+border-radius:24px;
+background:linear-gradient(135deg,#1e3a8a,#2563eb);
+color:#ffffff;
+overflow:hidden;
+box-shadow:0 20px 40px rgba(37,99,235,.18);
+}
+
+.dashboard-banner h1,
+.dashboard-banner h2,
+.dashboard-banner h3,
+.dashboard-banner h4{
+color:#ffffff;
+}
+
+.dashboard-banner p{
+color:rgba(255,255,255,.88);
+}
+
+/* Statistics Cards */
+
+.stat-card{
+text-align:center;
+padding:26px 22px;
+border-radius:20px;
+background:#ffffff;
+border:1px solid #e2e8f0;
+box-shadow:0 10px 24px rgba(15,23,42,.06);
+transition:all .3s ease;
+}
+
+.stat-card:hover{
+transform:translateY(-5px);
+box-shadow:0 18px 36px rgba(15,23,42,.10);
+}
+
+.stat-card h2{
+font-size:34px;
+font-weight:800;
+color:#2563eb;
+margin-bottom:6px;
+}
+
+.stat-card p{
+color:#64748b;
+font-weight:500;
+margin-bottom:0;
+}
+
+/* Quick Action Buttons */
+
+.action-btn{
+width:100%;
+border-radius:14px;
+font-weight:700;
+padding:12px 18px;
+}
+
+/* Dashboard Icons */
+
+.icon-circle{
+width:74px;
+height:74px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:18px;
+margin:auto;
+color:#ffffff;
+background:linear-gradient(135deg,#2563eb,#1d4ed8);
+box-shadow:0 12px 24px rgba(37,99,235,.24);
+}
+
+/* Tables */
+
+.table td{
+vertical-align:middle;
+}
+
+.table thead th{
+background:#eff6ff;
+color:#1e3a8a;
+font-weight:700;
+border-bottom:1px solid #dbeafe;
+}
+
+.table tbody tr{
+transition:background .2s ease;
+}
+
+.table tbody tr:hover{
+background-color:#f8fafc;
+}
+
+/* Admin Dashboard */
+
+.admin-stat{
+border-radius:20px;
+border:1px solid #e2e8f0;
+box-shadow:0 12px 28px rgba(15,23,42,.06);
+}
+
+.admin-stat .card-body{
+padding:24px;
+}
+
+.admin-stat h5{
+color:#64748b;
+font-weight:600;
+}
+
+.admin-stat h2{
+font-size:34px;
+font-weight:800;
+margin-bottom:0;
+}
+
+/* Recent Activity */
+
+.recent-card{
+border-radius:20px;
+border:1px solid #e2e8f0;
+background:#ffffff;
+box-shadow:0 10px 24px rgba(15,23,42,.06);
+}
+
+.recent-card .card-header{
+background:#ffffff;
+border-bottom:1px solid #e2e8f0;
+font-weight:700;
+}
+
+/* Badges */
+
+.dashboard-badge{
+border-radius:999px;
+padding:.45rem .9rem;
+font-weight:600;
+}
+
+/* Empty States */
+
+.empty-state{
+text-align:center;
+padding:48px 24px;
+color:#64748b;
+}
+
+.empty-state .icon{
+font-size:48px;
+margin-bottom:12px;
+}

@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Academic Resource Hub{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+    <div class="row align-items-center g-5">
+
+ 
+    <div class="col-lg-6">
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3">
+            Cloud-Based Academic Platform
+        </span>
+
+        <h1 class="display-4 fw-bold mb-3">
+            Academic Resource Hub
+        </h1>
+
+        <p class="lead mb-4">
+            A centralized platform for HSTU students, teachers, and class representatives
+            to share <strong>study materials</strong>, <strong>study questions</strong>,
+            lecture notes, syllabi, and reference books across all departments and semesters.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3">
+            <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg px-4">
+                Get Started
+            </a>
+
+            <a href="{{ url_for('student_register') }}" class="btn btn-outline-secondary btn-lg px-4">
+                Register
+            </a>
+        </div>
+
+        <div class="row mt-5 text-center text-lg-start g-3">
+
+            <div class="col-4">
+                <div class="p-3 bg-white border rounded-4 shadow-sm h-100">
+                    <h3 class="fw-bold mb-1">500+</h3>
+                    <small class="text-muted">Study Materials</small>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="p-3 bg-white border rounded-4 shadow-sm h-100">
+                    <h3 class="fw-bold mb-1">100+</h3>
+                    <small class="text-muted">Courses Covered</small>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="p-3 bg-white border rounded-4 shadow-sm h-100">
+                    <h3 class="fw-bold mb-1">24/7</h3>
+                    <small class="text-muted">Access Anytime</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="card-body p-5">
+
+                <div class="mb-4">
+                    <h4 class="fw-bold mb-2">Why Use This Platform?</h4>
+                    <p class="text-muted mb-0">
+                        Everything you need for academic preparation in one place.
+                    </p>
+                </div>
+
+                <div class="d-flex align-items-start mb-4">
+                    <div class="me-3 fs-3">📚</div>
+                    <div>
+                        <h6 class="fw-semibold mb-1">Study Questions</h6>
+                        <p class="text-muted mb-0">
+                            Midterm, Final, and Quiz questions from previous semesters.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-start mb-4">
+                    <div class="me-3 fs-3">📝</div>
+                    <div>
+                        <h6 class="fw-semibold mb-1">Lecture Notes</h6>
+                        <p class="text-muted mb-0">
+                            Well-organized notes uploaded by teachers and class representatives.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-start mb-4">
+                    <div class="me-3 fs-3">📖</div>
+                    <div>
+                        <h6 class="fw-semibold mb-1">Reference Books</h6>
+                        <p class="text-muted mb-0">
+                            Access recommended books and additional study resources.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-start">
+                    <div class="me-3 fs-3">☁️</div>
+                    <div>
+                        <h6 class="fw-semibold mb-1">Cloud Access</h6>
+                        <p class="text-muted mb-0">
+                            Secure access to materials from any device, anytime.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+ 
+
+</section>
+
+<section class="py-5">
+
+ 
+<div class="text-center mb-5">
+    <h2 class="fw-bold">Choose Your Access</h2>
+    <p class="text-muted">
+        Register according to your role and start using the platform.
+    </p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4">
+            <div class="card-body p-4 text-center">
+
+                <div class="display-6 mb-3">🎓</div>
+
+                <h4 class="fw-bold mb-2">Student</h4>
+
+                <p class="text-muted mb-4">
+                    Register to browse study materials, download notes, and access previous study questions.
+                </p>
+
+                <a href="{{ url_for('student_register') }}"
+                   class="btn btn-primary w-100 rounded-3">
+                    Register as Student
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4">
+            <div class="card-body p-4 text-center">
+
+                <div class="display-6 mb-3">👨‍🏫</div>
+
+                <h4 class="fw-bold mb-2">Teacher / CR</h4>
+
+                <p class="text-muted mb-4">
+                    Upload lecture notes, study questions, syllabi, and reference books for students.
+                </p>
+
+                <a href="{{ url_for('teacher_register') }}"
+                   class="btn btn-success w-100 rounded-3">
+                    Register as Teacher / CR
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4">
+            <div class="card-body p-4 text-center">
+
+                <div class="display-6 mb-3">🔐</div>
+
+                <h4 class="fw-bold mb-2">Login</h4>
+
+                <p class="text-muted mb-4">
+                    Already registered? Log in to access your dashboard and study materials instantly.
+                </p>
+
+                <a href="{{ url_for('login') }}"
+                   class="btn btn-dark w-100 rounded-3">
+                    Login to Dashboard
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+ 
+
+</section>
+
+{% endblock %}

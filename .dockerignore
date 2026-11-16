@@ -1,0 +1,21 @@
+# Virtual environments and local environment
+venv/
+.venv/
+env/
+.env
+.env.*
+!.env.example
+# Python caches
+__pycache__/
+*.py[cod]
+# Local and sensitive data
+instance/
+*.db
+uploads/
+static/uploads/
+*.tar
+# Local build artifacts
+.git/
+.pytest_cache/
+*.log
+.DS_Store

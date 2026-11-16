@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Academic Resource Hub{% endblock %}
+
+{% block content %}
+
+<!-- ================= WELCOME BANNER ================= -->
+
+<div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-4">
+
+
+<div class="card-body p-4 p-lg-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-8">
+
+            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3">
+                Academic Dashboard
+            </span>
+
+            <h1 class="display-6 fw-bold mb-2">
+                Welcome, {{ session.get('name') }} 👋
+            </h1>
+
+            <p class="lead mb-3">
+                Access your <strong>study materials</strong>, previous
+                <strong>study questions</strong>, lecture notes, syllabi,
+                and reference books from one centralized academic platform.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <span class="badge bg-primary fs-6 px-3 py-2">
+                    {{ session.get('role') }}
+                </span>
+
+                <span class="badge bg-secondary fs-6 px-3 py-2">
+                    {{ session.get('department') }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+
+            <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm"
+                 style="width:140px;height:140px;">
+
+                <span style="font-size:60px;">🎓</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- ================= QUICK ACTIONS ================= -->
+
+<div class="row g-4 mb-4">
+
+
+<div class="col-md-4">
+
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center mb-3">
+
+                <div class="bg-primary-subtle text-primary rounded-3 d-flex align-items-center justify-content-center me-3"
+                     style="width:56px;height:56px;font-size:24px;">
+                    📚
+                </div>
+
+                <div>
+                    <h5 class="fw-bold mb-1">Study Materials</h5>
+                    <small class="text-muted">
+                        Browse all available materials
+                    </small>
+                </div>
+
+            </div>
+
+            <p class="text-muted mb-4">
+                Access lecture notes, reference books, syllabi,
+                and previous study questions organized by course.
+            </p>
+
+            <a href="{{ url_for('resources') }}"
+               class="btn btn-primary w-100 rounded-3">
+                Browse Study Materials
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="col-md-4">
+
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center mb-3">
+
+                <div class="bg-success-subtle text-success rounded-3 d-flex align-items-center justify-content-center me-3"
+                     style="width:56px;height:56px;font-size:24px;">
+                    🔍
+                </div>
+
+                <div>
+                    <h5 class="fw-bold mb-1">Search Materials</h5>
+                    <small class="text-muted">
+                        Find specific course resources
+                    </small>
+                </div>
+
+            </div>
+
+            <p class="text-muted mb-4">
+                Search by course code, course title, semester,
+                level, material type, or exam category.
+            </p>
+
+            <a href="{{ url_for('search') }}"
+               class="btn btn-outline-secondary w-100 rounded-3">
+                Search Study Materials
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="col-md-4">
+
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center mb-3">
+
+                <div class="bg-warning-subtle text-warning rounded-3 d-flex align-items-center justify-content-center me-3"
+                     style="width:56px;height:56px;font-size:24px;">
+                    ⬆️
+                </div>
+
+                <div>
+                    <h5 class="fw-bold mb-1">Upload Material</h5>
+                    <small class="text-muted">
+                        Share academic resources
+                    </small>
+                </div>
+
+            </div>
+
+            <p class="text-muted mb-4">
+                Upload lecture notes, study questions, syllabi,
+                and reference books for your department.
+            </p>
+
+            {% if session.get('user_role') == 'teacher' or session.get('role') == 'CR' %}
+
+            <a href="{{ url_for('upload') }}"
+               class="btn btn-success w-100 rounded-3">
+                Upload Study Material
+            </a>
+
+            {% else %}
+
+            <button class="btn btn-light w-100 rounded-3" disabled>
+                Upload Permission Required
+            </button>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- ================= DASHBOARD SUMMARY ================= -->
+
+<div class="card border-0 shadow-sm rounded-4">
+
+ 
+<div class="card-header bg-white border-0 p-4 pb-0">
+    <h4 class="fw-bold mb-1">Academic Overview</h4>
+    <p class="text-muted mb-0">
+        Your study resources and academic access summary.
+    </p>
+</div>
+
+<div class="card-body p-4">
+
+    <div class="row g-4 text-center">
+
+        <div class="col-md-3">
+
+            <div class="p-4 bg-light rounded-4 h-100">
+
+                <div class="display-6 mb-2">📘</div>
+
+                <h3 class="fw-bold mb-1">Study</h3>
+
+                <small class="text-muted">
+                    Access organized study materials
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="p-4 bg-light rounded-4 h-100">
+
+                <div class="display-6 mb-2">📝</div>
+
+                <h3 class="fw-bold mb-1">Questions</h3>
+
+                <small class="text-muted">
+                    Midterm, Final, and Quiz questions
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="p-4 bg-light rounded-4 h-100">
+
+                <div class="display-6 mb-2">📖</div>
+
+                <h3 class="fw-bold mb-1">Notes</h3>
+
+                <small class="text-muted">
+                    Lecture notes and reference books
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="p-4 bg-light rounded-4 h-100">
+
+                <div class="display-6 mb-2">☁️</div>
+
+                <h3 class="fw-bold mb-1">Cloud</h3>
+
+                <small class="text-muted">
+                    Available anytime, from any device
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+ 
+
+</div>
+
+{% endblock %}

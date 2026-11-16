@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Academic Resource Hub{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center align-items-center py-5">
+
+ 
+<!-- Left Side -->
+<div class="col-lg-5 mb-5 mb-lg-0">
+
+    <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3">
+        HSTU Academic Portal
+    </span>
+
+    <h1 class="display-5 fw-bold mb-3">
+        Welcome Back
+    </h1>
+
+    <p class="lead mb-4">
+        Log in to access your <strong>study materials</strong>, previous
+        <strong>study questions</strong>, lecture notes, and academic resources.
+    </p>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-start mb-3">
+                <div class="me-3 fs-3">📚</div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Browse Study Materials</h6>
+                    <small class="text-muted">
+                        Access lecture notes, reference books, and academic resources.
+                    </small>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-3">
+                <div class="me-3 fs-3">📝</div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Previous Study Questions</h6>
+                    <small class="text-muted">
+                        Find Midterm, Final, and Quiz questions organized by course.
+                    </small>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start">
+                <div class="me-3 fs-3">☁️</div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Cloud-Based Access</h6>
+                    <small class="text-muted">
+                        Your academic resources are available anytime, from any device.
+                    </small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Login Form -->
+<div class="col-lg-5 col-md-8">
+
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+        <div class="card-header bg-primary text-white text-center py-4">
+            <h3 class="mb-1 fw-bold">Account Login</h3>
+            <p class="mb-0 text-white-50">
+                Enter your credentials to continue
+            </p>
+        </div>
+
+        <div class="card-body p-4 p-lg-5">
+
+            <div id="message" class="mb-3"></div>
+
+            <form id="loginForm">
+
+                <div class="mb-3">
+
+                    <label for="role" class="form-label fw-semibold">
+                        Login As
+                    </label>
+
+                    <select class="form-select" id="role" required>
+                        <option value="">Select your role</option>
+                        <option value="student">Student / CR</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="admin">Super Admin</option>
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="user_id" class="form-label fw-semibold">
+                        User ID / Username
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="user_id"
+                           placeholder="Enter your Student ID / Teacher ID / Admin"
+                           required>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label for="password" class="form-label fw-semibold">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           class="form-control"
+                           id="password"
+                           placeholder="Enter your password"
+                           required>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 rounded-3">
+                    Login to Dashboard
+                </button>
+
+            </form>
+
+            <div class="text-center my-4">
+                <span class="text-muted">or</span>
+            </div>
+
+            <div class="row g-2">
+
+                <div class="col-12 col-md-6">
+                    <a href="{{ url_for('student_register') }}"
+                       class="btn btn-outline-primary w-100 rounded-3">
+                        Student Registration
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <a href="{{ url_for('teacher_register') }}"
+                       class="btn btn-outline-secondary w-100 rounded-3">
+                        Teacher Registration
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-4">
+                <small class="text-muted">
+                    Need access? Register first and wait for account approval.
+                </small>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+ 
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+
+{% endblock %}

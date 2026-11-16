@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Academic Resource Hub{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+
+ 
+<div class="text-center mb-5">
+
+    <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3">
+        Account Registration
+    </span>
+
+    <h1 class="display-5 fw-bold mb-3">
+        Choose Your Registration Type
+    </h1>
+
+    <p class="lead text-muted">
+        Select the appropriate account type to access the Academic Resource Hub.
+    </p>
+
+</div>
+
+<div class="row justify-content-center g-4">
+
+    <div class="col-md-5">
+
+        <div class="card h-100 border-0 shadow-lg rounded-4">
+
+            <div class="card-body p-5 text-center">
+
+                <div class="display-4 mb-3">🎓</div>
+
+                <h3 class="fw-bold mb-3">Student Registration</h3>
+
+                <p class="text-muted mb-4">
+                    Register as a student or class representative (CR) to access
+                    study materials, study questions, lecture notes, and academic resources.
+                </p>
+
+                <ul class="list-unstyled text-start mb-4">
+
+                    <li class="mb-2">✔ Access study materials</li>
+                    <li class="mb-2">✔ Download previous study questions</li>
+                    <li class="mb-2">✔ Browse lecture notes</li>
+                    <li class="mb-2">✔ Register as CR if applicable</li>
+
+                </ul>
+
+                <a href="{{ url_for('student_register') }}"
+                   class="btn btn-primary btn-lg w-100 rounded-3">
+                    Register as Student
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-5">
+
+        <div class="card h-100 border-0 shadow-lg rounded-4">
+
+            <div class="card-body p-5 text-center">
+
+                <div class="display-4 mb-3">👨‍🏫</div>
+
+                <h3 class="fw-bold mb-3">Teacher Registration</h3>
+
+                <p class="text-muted mb-4">
+                    Register as a teacher to upload study materials,
+                    study questions, syllabi, lecture notes, and reference books.
+                </p>
+
+                <ul class="list-unstyled text-start mb-4">
+
+                    <li class="mb-2">✔ Upload study materials</li>
+                    <li class="mb-2">✔ Share previous study questions</li>
+                    <li class="mb-2">✔ Publish lecture notes</li>
+                    <li class="mb-2">✔ Manage course resources</li>
+
+                </ul>
+
+                <a href="{{ url_for('teacher_register') }}"
+                   class="btn btn-success btn-lg w-100 rounded-3">
+                    Register as Teacher
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="text-center mt-5">
+
+    <p class="text-muted mb-3">Already have an account?</p>
+
+    <a href="{{ url_for('login') }}"
+       class="btn btn-outline-secondary btn-lg rounded-3 px-4">
+        Login to Dashboard
+    </a>
+
+</div>
+ 
+
+</section>
+
+{% endblock %}
