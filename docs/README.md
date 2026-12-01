@@ -1,5 +1,3 @@
-# Visual deployment evidence
+# Academic Resource Hub documentation
 
-Add **your own** screenshots of the Linux VM, `docker images`, `docker ps`, application login, and a *redacted* ngrok forwarding view. Remove account details, tokens, IPs if sensitive, and private data before sharing.
-
-No screenshot was included in the uploaded source ZIP, so none has been fabricated here.
+The [project overview](../README.md) follows a course file from upload to download. The [visual gallery](visuals) contains local application captures and diagrams. The [setup guide](SETUP.md) and [VM deployment walkthrough](../DEPLOYMENT.md) describe the original deployment approach.

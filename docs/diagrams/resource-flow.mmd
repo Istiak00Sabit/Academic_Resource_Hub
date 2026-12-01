@@ -1,0 +1,7 @@
+flowchart LR
+    A["Student or teacher<br/>registers"] --> B{"Admin<br/>decision"}
+    B -->|Approve| C["Account can sign in"]
+    B -->|Reject| D["Pending account removed"]
+    C --> E["Browse, filter and download"]
+    C -->|Teacher or class rep| F["Upload course material"]
+    F --> E

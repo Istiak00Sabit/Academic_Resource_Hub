@@ -1,0 +1,22 @@
+erDiagram
+    STUDENTS |o--o{ RESOURCES : uploads
+    TEACHERS |o--o{ RESOURCES : uploads
+    STUDENTS {
+        int id PK
+        string student_id UK
+        boolean is_cr
+        boolean is_approved
+    }
+    TEACHERS {
+        int id PK
+        string teacher_id UK
+        boolean is_approved
+    }
+    RESOURCES {
+        int id PK
+        int student_id FK
+        int teacher_id FK
+        string course_code
+        string resource_type
+        string file_path
+    }
